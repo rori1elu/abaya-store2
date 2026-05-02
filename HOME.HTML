@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>السلة</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #fdfdfd;
+  text-align: center;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #ffe4e1;
+  margin: 10px;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #a8e6cf;
+  cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<h2>🛒 سلة المشتريات</h2>
+
+<ul id="list"></ul>
+
+<button onclick="checkout()">إتمام الطلب</button>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let list = document.getElementById("list");
+
+cart.forEach(item => {
+  let li = document.createElement("li");
+  li.textContent = item;
+  list.appendChild(li);
+});
+
+function checkout(){
+  alert("تم الطلب 🎉");
+  localStorage.removeItem("cart");
+  location.reload();
+}
+</script>
+
+</body>
+</html>
